@@ -1,6 +1,6 @@
 # HoopVision Progress Tracker
 
-Last updated: 2026-10-26
+Last updated: 2026-10-28
 
 Status key: Done, In progress, Not started, Blocked, TBD (needs an owner)
 
@@ -21,7 +21,7 @@ the 11/25 end of Development.
 
 | # | Step | Owner | Target | Status |
 |---|---|---|---|---|
-| 1 | Repo setup (README, requirements, structure, setup check) | James (with Hector) | 10/27 | In progress |
+| 1 | Repo setup (README, requirements, structure, setup check) | James (with Hector) | 10/27 | Done |
 | 2 | Collect 10 to 15 sample shooting videos | TBD (everyone records) | 10/31 | Not started |
 | 3 | Pose extraction: video to MediaPipe landmarks, skeleton overlay | TBD | 11/7 | Not started |
 | 4 | Angle calculation: elbow angle and stance | TBD | 11/11 | Not started |
@@ -37,7 +37,7 @@ the 11/25 end of Development.
 
 | Item | Target | Status |
 |---|---|---|
-| Create repo and setup guide | 10/27 | In progress |
+| Create repo and setup guide | 10/27 | Done |
 | Target angle ranges document (`docs/target_angle_ranges.md`) from the biomechanics sources, including citation [4] | Was 10/15 | Confirm status |
 | Validation set: hand-measure elbow angles on 10 to 20 frames (`data/validation/`) | 11/12 (after step 3 produces landmarks) | Not started |
 | Script comparing MediaPipe angles to hand measurements | 11/14 | Not started |
