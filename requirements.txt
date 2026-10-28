@@ -1,0 +1,6 @@
+# Pinned on purpose: mediapipe releases after 0.10.21 removed the mp.solutions.pose API
+# that this project uses. Do not upgrade without checking scripts/check_setup.py.
+mediapipe==0.10.21
+opencv-python>=4.8,<4.12
+numpy>=1.24,<2
+pytest>=7.4
