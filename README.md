@@ -1,16 +1,18 @@
 # HoopVision: AI Basketball Shooting Analysis System
 
-<<<<<<< HEAD
+Repo for our CPSC-490 group project.
+
 ## Purpose
+
 The purpose of this project is to implement AI in our idea, helping others improve their basketball skills without the need for a physical coach. Needless to say, our AI implementation may not be perfect, but by improving and revising, we hope it becomes usable enough to help others in the process.
 
+[Project Status Report](https://docs.google.com/document/d/1py4CREjT-olf60v4HncS5TNhpuVKPUV9USRepxfTYDI/edit?usp=sharing)
 
+## About
 
-[Project Statues Report](https://docs.google.com/document/d/1py4CREjT-olf60v4HncS5TNhpuVKPUV9USRepxfTYDI/edit?usp=sharing)
-=======
-CPSC-490 senior project. HoopVision takes a video of a basketball shot, tracks the
-player's body with pose estimation (OpenCV + MediaPipe Pose), measures elbow angle and
-stance, and compares them to research-backed target ranges to give form feedback.
+HoopVision takes a video of a basketball shot, tracks the player's body with pose
+estimation (OpenCV + MediaPipe Pose), measures elbow angle and stance, and compares them
+to research-backed target ranges to give form feedback.
 
 Team: James Ubiadas, Aijahlin Jallo-Jamboria, Nghi Vu, Hector Cazares, Sergio Rodriguez
 
@@ -28,8 +30,8 @@ Dependency versions are pinned in `requirements.txt` on purpose, so everyone get
 MediaPipe Pose behavior. Do not upgrade them without telling the team.
 
 ```bash
-git clone <repo-url>
-cd hoopvision
+git clone https://github.com/HectorCazares255/CPSC-490-Group-Project.git
+cd CPSC-490-Group-Project
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -61,4 +63,3 @@ moving on. If it fails, fix it before writing any code.
 ## Progress and schedule
 
 See [`PROGRESS.md`](PROGRESS.md).
->>>>>>> 0be7929 (Initial project scaffold)
