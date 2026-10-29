@@ -98,3 +98,4 @@ Accountability Plan where it names one; "(proposed)" means we still need the per
 | Week of | What got done | Blockers |
 |---|---|---|
 | 10/26 | Repo scaffolded, merged with Hector's README, pushed (10/28) | Waiting on build-step assignments and desktop vs mobile decision |
+| 10/26 | Added a script to check video metadata and first-frame readability | Still needs testing with real shooting clips |
