@@ -27,6 +27,8 @@ struct AnalysisResult: Decodable {
     let reference_range_deg: [Int]
     let note: String
     let annotated_video_url: String
+    let fps_time_s: Double?                  // time of the second frame = the time between frames
+    let angle_deg_per_frame: [Double?]?      // one smoothed elbow angle per frame (null where unmeasured)
 }
 
 private struct ServerError: Decodable { let error: String }
