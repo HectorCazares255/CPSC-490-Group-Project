@@ -19,3 +19,4 @@ data/processed/*
 *.mp4
 *.mov
 *.avi
+data/server_runs/
