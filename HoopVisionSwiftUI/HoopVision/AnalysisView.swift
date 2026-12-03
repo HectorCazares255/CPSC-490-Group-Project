@@ -1,147 +1,96 @@
-//
-//  AnalysisView.swift
-//  HoopVision
-//
-
 import SwiftUI
 import AVKit
 
 struct AnalysisView: View {
     let videoURL: URL
+    let preparationTime: Double
     @Environment(\.dismiss) private var dismiss
-
     @State private var player: AVPlayer?
     @State private var playbackRate: Float = 1.0
-    @State private var isAnalyzing = true
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                // 1. Video Replay Player
                 if let player {
                     VideoPlayer(player: player)
                         .frame(height: 260)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
 
-                    // Playback Speed Controls (Normal vs. Slow-Mo)
                     HStack {
-                        Text("Playback Speed")
-                            .font(.subheadline.bold())
-                            .foregroundStyle(.secondary)
-
+                        Text("Playback Speed").font(.subheadline.bold())
                         Spacer()
-
-                        Picker("Speed", selection: $playbackRate) {
+                        Picker("Playback Speed", selection: $playbackRate) {
                             Text("0.25x").tag(Float(0.25))
                             Text("0.5x").tag(Float(0.5))
                             Text("1.0x").tag(Float(1.0))
                         }
                         .pickerStyle(.segmented)
-                        .frame(width: 200)
-                        .onChange(of: playbackRate) { _, newRate in
-                            player.rate = newRate
+                        .frame(maxWidth: 220)
+                        .onChange(of: playbackRate) { _, rate in
+                            player.defaultRate = rate
+                            if player.rate != 0 { player.rate = rate }
                         }
                     }
-                    .padding(.horizontal, 4)
+                    Button("Show Preparation Point") { showPreparation() }
                 }
+                Text("Shot Breakdown").font(.title2.bold())
+                Text("Preparation point: \(preparationTime, specifier: "%.2f") s into this clip")
+                Text("Your clip and preparation point are ready. Analysis isn't connected yet, so these cards don't show measured results.")
+                    .foregroundStyle(.secondary)
 
-                // 2. Analysis Loading State vs. Feedback Results
-                if isAnalyzing {
-                    VStack(spacing: 14) {
-                        ProgressView()
-                            .scaleEffect(1.2)
-                        Text("Analyzing shot mechanics...")
-                            .font(.headline)
-                        Text("Checking release point, elbow alignment, and follow-through.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 40)
-                    .background(Color(.secondarySystemBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-                } else {
-                    // Overall Summary Header
-                    HStack {
-                        Text("Shot Breakdown")
-                            .font(.title3.bold())
-                        Spacer()
-                        Text("Score: 84/100")
-                            .font(.subheadline.bold())
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Color.orange.opacity(0.15))
-                            .foregroundStyle(.orange)
-                            .clipShape(Capsule())
-                    }
-
-                    // Individual Feedback Cards
-                    VStack(spacing: 12) {
-                        FeedbackCard(
-                            title: "Release Angle",
-                            status: "48° • Optimal",
-                            feedback: "Great arc! Your release falls right inside the ideal 45°–52° window.",
-                            icon: "arrow.up.right",
-                            color: .green
-                        )
-
-                        FeedbackCard(
-                            title: "Elbow Alignment",
-                            status: "Aligned",
-                            feedback: "Shooting elbow stays tucked under the ball through your set point.",
-                            icon: "checkmark.circle.fill",
-                            color: .green
-                        )
-
-                        FeedbackCard(
-                            title: "Follow-Through",
-                            status: "Needs Work",
-                            feedback: "Hold your wrist snap for a half-second longer after the ball leaves your fingertips.",
-                            icon: "hand.raised.fill",
-                            color: .orange
-                        )
-                    }
-
-                    // Action Button to Test Another Clip
-                    Button {
-                        dismiss()
-                    } label: {
-                        Label("Analyze Another Video", systemImage: "arrow.counterclockwise")
-                            .font(.headline)
-                            .padding()
-                            .frame(maxWidth: .infinity)
-                            .background(Color.orange)
-                            .foregroundStyle(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-                    .padding(.top, 8)
+                VStack(spacing: 12) {
+                    FeedbackCard(
+                        title: "Elbow Angle",
+                        status: "Not measured yet",
+                        feedback: "The elbow angle will be measured at your selected preparation point.",
+                        icon: "figure.basketball",
+                        color: .secondary
+                    )
+                    FeedbackCard(
+                        title: "Foot Placement",
+                        status: "Not measured yet",
+                        feedback: "Foot placement and consistency feedback haven't been connected yet.",
+                        icon: "shoeprints.fill",
+                        color: .secondary
+                    )
+                    FeedbackCard(
+                        title: "Release Angle",
+                        status: "Not measured yet",
+                        feedback: "This optional measurement would need a separate release point. It won't use the preparation point.",
+                        icon: "arrow.up.right",
+                        color: .secondary
+                    )
+                    FeedbackCard(
+                        title: "Follow-Through",
+                        status: "Not measured yet",
+                        feedback: "Automatic follow-through feedback isn't implemented. You can review the motion using slow playback.",
+                        icon: "hand.raised.fill",
+                        color: .secondary
+                    )
                 }
+                Button("Adjust Selection") { dismiss() }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.orange)
             }
             .padding()
         }
         .navigationTitle("Feedback & Analysis")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
-            let avPlayer = AVPlayer(url: videoURL)
-            player = avPlayer
-            avPlayer.play()
+            player = AVPlayer(url: videoURL)
+            player?.defaultRate = playbackRate
+            showPreparation()
+        }
+        .onDisappear { player?.pause() }
+    }
 
-            // Simulates processing time; swap this block with Vision/CoreML logic later
-            Task {
-                try? await Task.sleep(for: .seconds(2))
-                withAnimation {
-                    isAnalyzing = false
-                }
-            }
-        }
-        .onDisappear {
-            player?.pause()
-        }
+    private func showPreparation() {
+        player?.pause()
+        player?.seek(to: CMTime(seconds: preparationTime, preferredTimescale: 600),
+                     toleranceBefore: .zero, toleranceAfter: .zero)
     }
 }
 
-// Reusable UI component for each metric
 struct FeedbackCard: View {
     let title: String
     let status: String
@@ -159,17 +108,17 @@ struct FeedbackCard: View {
                 Text(status)
                     .font(.caption.bold())
                     .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, 6)
                     .background(color.opacity(0.15))
                     .foregroundStyle(color)
                     .clipShape(Capsule())
             }
-
             Text(feedback)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
         .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 14))
     }
@@ -177,6 +126,6 @@ struct FeedbackCard: View {
 
 #Preview {
     NavigationStack {
-        AnalysisView(videoURL: URL(filePath: "/dev/null"))
+        AnalysisView(videoURL: URL(filePath: "/dev/null"), preparationTime: 0)
     }
 }

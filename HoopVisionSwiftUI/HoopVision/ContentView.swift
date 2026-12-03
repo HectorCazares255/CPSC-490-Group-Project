@@ -65,9 +65,9 @@ struct ContentView: View {
                 // 2. Proceed to Analysis Screen (appears once a video is ready)
                 if let selectedVideoURL {
                     NavigationLink {
-                        AnalysisView(videoURL: selectedVideoURL)
+                        ShotReviewView(videoURL: selectedVideoURL)
                     } label: {
-                        Label("Analyze Shot", systemImage: "sparkles")
+                        Label("Trim and Select Shot", systemImage: "scissors")
                             .font(.headline)
                             .padding()
                             .frame(maxWidth: .infinity)
